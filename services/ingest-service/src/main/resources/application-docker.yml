@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  rabbitmq:
+    host: ${RABBITMQ_HOST}
+    port: ${RABBITMQ_PORT}
+    username: ${RABBITMQ_USER}
+    password: ${RABBITMQ_PASS}
+
+app:
+  usgsBaseUrl: ${USGS_BASE_URL:https://earthquake.usgs.gov/fdsnws/event/1}
+  pollMs: ${POLL_MS:30000}
+  usgsQuery: ${USGS_QUERY:/query?format=geojson&orderby=time&limit=50}
+  lookbackMinutes: ${LOOKBACK_MINUTES:15}
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
